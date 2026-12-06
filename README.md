@@ -2,7 +2,7 @@
 
 Flood-aware emergency routing for Asheville, NC, built on Relate: connected data, AI-assisted understanding, deterministic decisions.
 
-![FloodLine Stormy Mountain data card](FloodLine_%20Stormy%20Mountain%20Data%20Card.png)
+![FloodLine Stormy Mountain data card](image.png)
 
 ## Use case
 
