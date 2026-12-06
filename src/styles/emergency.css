@@ -1,0 +1,2936 @@
+/*
+ * Base styles and responsive layout primitives for the emergency UI.
+ * Designed to avoid horizontal page scrolling from 320 to 2560 CSS px:
+ * no fixed widths, every grid/flex child may shrink (min-width: 0), long text wraps.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height);
+}
+
+#root {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+dd,
+dt,
+label,
+button,
+a {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: var(--font-size-xl);
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+}
+
+h3 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+/* ---------- Focus ---------- */
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: 0 0 0 calc(var(--focus-ring-width) + var(--focus-ring-offset)) var(--color-focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* Inputs with their own border keep the ring outside the control. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--focus-ring-width) solid Highlight;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Accessibility helpers ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Layout primitives ---------- */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--layout-gutter);
+}
+
+.app-shell--boot {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Header: brand, live graph status pill, and one-click scenario presets. */
+.app-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  background:
+    radial-gradient(60rem 14rem at 0% -40%, rgb(56 189 248 / 0.16), transparent 70%),
+    radial-gradient(40rem 12rem at 100% -60%, rgb(129 140 248 / 0.14), transparent 70%),
+    var(--color-bg-elevated);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+/*
+ * Main workspace. Source order (and thus keyboard order) is identical at every width:
+ * map -> FloodLine (`.workspace__floodline`) -> panels (`.workspace__panels`). Only CSS arranges it:
+ * - Mobile (< 768px) and Standard (768-1359px): one `minmax(0, 1fr)` column. The map comes first,
+ *   FloodLine and every existing panel stack in one panel column below it, and the page scrolls.
+ * - Wide (>= 1360px): the app fills the viewport. The map takes the `minmax(0, 1fr)` track and stays
+ *   put (sticky) while FloodLine and the panels share the `--sidebar-width` track, which scrolls.
+ */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.workspace__map {
+  min-width: 0;
+  min-height: var(--map-min-height);
+  height: clamp(20rem, 55vh, 48rem);
+}
+
+.workspace__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+  align-content: start;
+}
+
+@media (min-width: 48em) {
+  .workspace__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: the app fills the viewport; the map stays put while the side column scrolls. */
+@media (min-width: 1360px) {
+  .app-shell {
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    overflow: hidden;
+    gap: var(--space-3);
+  }
+
+  .app-banner {
+    flex: none;
+    max-height: 40dvh;
+    overflow: auto;
+  }
+
+  /*
+   * The workspace is the only scroller. It is a size container so the sticky map can be exactly as
+   * tall as the viewport area (100cqh); FloodLine and the panels scroll past it in the side track.
+   */
+  .workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    container-type: size;
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+    align-items: start;
+    align-content: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: var(--space-1);
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  .workspace__map {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 0;
+    height: 100%;
+    height: 100cqh;
+    min-height: var(--map-min-height);
+  }
+
+  .workspace__floodline,
+  .workspace__panels {
+    grid-column: 2;
+  }
+
+  .workspace__panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * FloodLine slot wrapper. A sibling between the map and the panels; it only shrinks and never
+ * sets a width. Panel-internal styling lives with the FloodLinePanel rules.
+ */
+.workspace__floodline {
+  min-width: 0;
+}
+
+/* Standard layout: the existing two-column panel grid becomes one stacked column. */
+@media (min-width: 768px) and (max-width: 1359px) {
+  .workspace__panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Standard layout, 1024-1359px: the workspace itself is one column too. */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .workspace,
+  .workspace__panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Wide tables scroll inside their own region, never the page. */
+.scroll-region {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.scroll-region:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+/* ---------- Panels and controls ---------- */
+
+.panel {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.panel__title {
+  margin-bottom: var(--space-3);
+}
+
+.map-host {
+  width: 100%;
+  height: 100%;
+  min-height: var(--map-min-height);
+  background: var(--color-surface-sunken);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+input:not([type="range"], [type="checkbox"], [type="radio"]) {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input[type="range"] {
+  width: 100%;
+  min-height: var(--touch-target);
+  accent-color: var(--color-accent);
+}
+
+[aria-pressed="true"],
+[aria-selected="true"],
+[aria-current="true"] {
+  border-color: var(--color-selected);
+  background: var(--color-selected-bg);
+}
+
+/* ---------- Status indicators (color plus text/pattern) ---------- */
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid currentcolor;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.status-chip::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentcolor;
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: var(--status-pattern, none);
+}
+
+.status-chip--dry {
+  --status-pattern: var(--pattern-dry);
+  color: var(--color-dry);
+  background-color: var(--color-dry-bg);
+}
+
+.status-chip--frontier {
+  --status-pattern: var(--pattern-frontier);
+  color: var(--color-frontier);
+  background-color: var(--color-frontier-bg);
+}
+
+.status-chip--submerged {
+  --status-pattern: var(--pattern-submerged);
+  color: var(--color-submerged);
+  background-color: var(--color-submerged-bg);
+}
+
+.status-chip--selected {
+  color: var(--color-selected);
+  background-color: var(--color-selected-bg);
+}
+
+.status-chip--warning {
+  color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+}
+
+.status-chip--error {
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.banner {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-left-width: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+.banner--warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.banner--error {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+/* ---------- Boot and error states ---------- */
+
+.boot-message {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.boot-message--error {
+  color: var(--color-error);
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== BEGIN graph status panel (task 10.2: src/features/graph/GraphStatusPanel.tsx) ===== */
+
+.graph-status__counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.graph-status__count {
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.graph-status__count dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.graph-status__count dd {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.graph-status__progress {
+  width: 100%;
+  height: 1.25rem;
+}
+
+.graph-status__block {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.graph-status__list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5, 1.5rem);
+}
+
+.graph-status__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.graph-status__table th,
+.graph-status__table td {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.graph-status__details summary {
+  cursor: pointer;
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.graph-status__pre {
+  max-width: 100%;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  overflow: auto;
+  background: var(--color-surface-sunken);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ===== END graph status panel ===== */
+
+/* ===== ScenarioControls (src/features/scenario/ScenarioControls.tsx) ===== */
+
+.scenario-controls .field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.scenario-controls .field label {
+  font-weight: 600;
+}
+
+.scenario-controls select,
+.scenario-controls input[type="text"] {
+  width: 100%;
+}
+
+.scenario-controls [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.scenario-controls .field__hint,
+.scenario-status,
+.scenario-active__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.scenario-active {
+  margin: 0;
+}
+
+.scenario-advanced > summary {
+  cursor: pointer;
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+}
+
+.scenario-summaries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.scenario-params {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface-sunken);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.scenario-params__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.scenario-params__list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.scenario-params__list dt {
+  color: var(--color-text-muted);
+}
+
+.scenario-params__list dd {
+  margin: 0;
+  font-family: var(--font-mono);
+}
+/* ===== end ScenarioControls ===== */
+
+/* ===== BEGIN ui-primitives (task 10.1): EmergencyLayout, MetricCard, StatusBadge, AccessibleSelect, StatusRegion, Notice ===== */
+
+/* Layout slots: every slot shrinks, none sets a width. */
+.app-header__status {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.app-banner {
+  min-width: 0;
+}
+
+.workspace__slot {
+  min-width: 0;
+}
+
+.workspace__slot--wide {
+  grid-column: 1 / -1;
+}
+
+/* The skip link moves focus here; the ring would outline the whole workspace. */
+main.workspace:focus,
+main.workspace:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.panel__header {
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.panel__header > .panel__title {
+  margin-bottom: 0;
+}
+
+.panel__actions {
+  margin-inline-start: auto;
+}
+
+/* Status chip icon (the pattern swatch comes from .status-chip::before). */
+.status-chip__icon {
+  flex: none;
+  line-height: 1;
+}
+
+.status-chip__label {
+  min-width: 0;
+}
+
+/* Standalone pattern swatch for legends. */
+.status-swatch {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1rem;
+  vertical-align: middle;
+  border: 2px solid currentcolor;
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: var(--status-pattern, none);
+}
+
+.status-swatch--dry {
+  --status-pattern: var(--pattern-dry);
+  color: var(--color-dry);
+}
+
+.status-swatch--frontier {
+  --status-pattern: var(--pattern-frontier);
+  color: var(--color-frontier);
+}
+
+.status-swatch--submerged {
+  --status-pattern: var(--pattern-submerged);
+  color: var(--color-submerged);
+}
+
+.status-swatch--selected {
+  color: var(--color-selected);
+  background-color: var(--color-selected-bg);
+}
+
+.status-swatch--warning {
+  color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+}
+
+.status-swatch--error {
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+/* Metric card */
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.metric-card__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.metric-card__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-1);
+  min-width: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.metric-card__unit {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: 400;
+}
+
+.metric-card__change {
+  gap: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.metric-card__direction,
+.metric-card__assessment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.metric-card__assessment {
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid currentcolor;
+  border-radius: var(--radius-sm);
+}
+
+.metric-card__assessment--worse {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.metric-card__assessment--better {
+  color: var(--color-dry);
+  background: var(--color-dry-bg);
+}
+
+.metric-card__assessment--stale {
+  color: var(--color-frontier);
+  background: var(--color-frontier-bg);
+}
+
+.metric-card__description,
+.metric-card__reason {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.metric-card--unavailable {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.metric-card__value--unavailable {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+/* Accessible select (combobox + listbox) */
+.select {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.select__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.select__control {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.select__input {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.select__clear {
+  flex: none;
+  min-width: var(--touch-target);
+  padding-inline: var(--space-2);
+}
+
+.select__hint,
+.select__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.select__popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  margin-top: var(--space-1);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.select__popup[hidden] {
+  display: none;
+}
+
+.select__listbox {
+  max-height: min(18rem, 50dvh);
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.select__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.select__option--active {
+  background: var(--color-surface);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.select__option-check {
+  flex: none;
+  width: 1em;
+  color: var(--color-selected);
+}
+
+.select__option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.select__option-description {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.select__count {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.select__empty {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Status region (visually hidden by default; `visible` shows it) */
+.status-region-host {
+  min-width: 0;
+}
+
+.status-region--visible {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.status-region--visible:empty {
+  display: none;
+}
+
+.status-region--visible.status-region--alert {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+/* Notice / error banner */
+.banner--info {
+  border-color: var(--color-accent);
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.notice__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.notice__title {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.notice__icon {
+  display: inline-block;
+}
+
+.notice__details summary {
+  cursor: pointer;
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+}
+
+.notice__details-list {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.notice__details-list code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.notice__actions {
+  margin-top: var(--space-1);
+}
+
+@media (forced-colors: active) {
+  .select__option--active {
+    outline-color: Highlight;
+  }
+}
+
+/* ===== END ui-primitives (task 10.1) ===== */
+
+/* ===== BEGIN map-view (task 9.2): Leaflet host, legend, and marker styles ===== */
+
+.map-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: var(--map-min-height);
+  isolation: isolate;
+}
+
+.map-view .map-host {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.map-view[data-pick-mode="origin"] .map-host,
+.map-view[data-pick-mode="destination"] .map-host {
+  cursor: crosshair;
+}
+
+/* Light map: CARTO Voyager tiles. This color shows only while tiles load. */
+.map-host.leaflet-container {
+  background: #e9edf0;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  isolation: isolate;
+}
+/* Vector panes are display only; clicks and drags fall through to the map. */
+.flood-map .flood-map-pane > canvas {
+  pointer-events: none;
+  /* The global `canvas { max-width: 100% }` resolves against a zero-size Leaflet pane and
+     collapses the canvas to 0 px wide; Leaflet's own CSS only exempts svg and img. */
+  max-width: none;
+  max-height: none;
+}
+/* The gauge pane is clickable (pin tooltips and popups), so its canvas receives pointer events. */
+.flood-map .flood-map-pane--interactive > canvas {
+  pointer-events: auto;
+}
+.map-host .leaflet-control-attribution {
+  background: rgb(255 255 255 / 0.88);
+  color: #334155;
+}
+.map-host .leaflet-control-attribution a {
+  color: #0369a1;
+}
+.flood-map-endpoint-icon {
+  background: none;
+  border: 0;
+}
+/* Origin and destination pins: solid fill, white border, drop shadow. Round O, rounded-square D. */
+.flood-map-endpoint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.45);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.flood-map-endpoint--destination {
+  border-radius: 7px;
+  background: #dc2626;
+}
+/* Visible focus for the map region. Leaflet panes sit above the host's own outline, so a ring is
+   also drawn by an overlay that ignores pointer events. */
+.map-view .map-host:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.map-view:has(.map-host:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: var(--focus-ring-width) solid var(--color-focus);
+  pointer-events: none;
+}
+
+
+.map-controls {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 6;
+  max-width: min(16rem, calc(100% - 4.5rem));
+  max-height: calc(100% - 2 * var(--space-2));
+  overflow: auto;
+  padding: var(--space-1) var(--space-2);
+  background: rgb(18 26 36 / 0.94);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  font-size: var(--font-size-sm);
+}
+
+.map-controls__summary {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-controls__body {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+}
+
+.map-controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.map-controls__button {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding-inline: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: 1.2;
+}
+
+.map-controls__button--wide {
+  width: 100%;
+  text-align: left;
+}
+
+.map-view__warning {
+  position: absolute;
+  top: var(--space-2);
+  left: 3.5rem;
+  right: var(--space-2);
+  z-index: 5;
+  max-width: 32rem;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+/* Stacks the graph-omission note and the stress/candidate omission note without overlap. */
+.map-view__warnings {
+  position: absolute;
+  top: var(--space-2);
+  left: 3.5rem;
+  right: var(--space-2);
+  z-index: 5;
+  max-width: 32rem;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.map-view__warnings > .map-view__warning {
+  position: static;
+  max-width: none;
+}
+
+/* FloodLine map markers (DOM icons built in src/map/stressMarkerIcons.ts). */
+.flood-map-disabled-icon,
+.flood-map-chokepoint-icon {
+  background: none;
+  border: 0;
+}
+
+.flood-map-disabled-icon svg,
+.flood-map-chokepoint-icon svg {
+  display: block;
+  max-width: none;
+  overflow: visible;
+}
+
+.flood-map-chokepoint-icon {
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgb(15 23 42 / 0.45));
+}
+
+.map-legend {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 5;
+  max-width: min(18rem, calc(100% - 2 * var(--space-2)));
+  max-height: calc(100% - 2 * var(--space-2));
+  overflow: auto;
+  padding: var(--space-2) var(--space-3);
+  background: rgb(18 26 36 / 0.94);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  font-size: var(--font-size-sm);
+}
+
+.map-legend__summary {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-legend__group + .map-legend__group {
+  margin-top: var(--space-2);
+}
+
+.map-legend__heading {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.map-legend__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.map-legend__swatch {
+  flex: none;
+  color: var(--color-text);
+}
+
+.map-legend__pattern {
+  color: var(--color-text-muted);
+}
+
+/* ===== END map-view (task 9.2) ===== */
+
+/* ===== BEGIN route-comparison (task 10.4: src/features/routes/RouteComparison.tsx) ===== */
+.route-comparison {
+  min-width: 0;
+}
+
+.route-selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  min-width: 0;
+}
+
+.route-selectors > * {
+  min-width: 0;
+}
+
+.route-selectors__swap {
+  justify-self: start;
+}
+
+@media (min-width: 40em) {
+  .route-selectors {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  /* Keep the swap button level with the inputs, not the labels. */
+  .route-selectors__swap {
+    align-self: center;
+    justify-self: center;
+  }
+}
+
+.route-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface-sunken);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.route-card--flood-safe {
+  border-color: var(--color-border-strong);
+}
+
+/* A dashed border marks "no route" without relying on color. */
+.route-card--no-route {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.route-card__title {
+  margin: 0;
+}
+
+.route-card__description,
+.route-note,
+.route-pending {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.route-card__stale,
+.route-submerged-warning,
+.route-frontier p,
+.route-no-route p,
+.route-stale-marker p,
+.route-diagnosis p,
+.route-comparison__line,
+.route-needs-endpoints {
+  margin: 0;
+}
+
+.route-card__metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+
+.route-status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-frontier {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.route-frontier--exposed {
+  padding: var(--space-2);
+  border-left: 4px solid var(--color-frontier);
+  background: var(--color-frontier-bg);
+}
+
+.route-frontier__ordinals {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.route-frontier__details > summary {
+  cursor: pointer;
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.route-card__ids {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.route-card__ids > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.route-card__ids dt {
+  color: var(--color-text-muted);
+}
+
+.route-card__ids dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.route-no-route {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.route-no-route__text {
+  overflow-wrap: anywhere;
+}
+
+.route-comparison__line {
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--color-border-strong);
+  background: var(--color-surface-raised);
+  font-weight: 600;
+}
+
+.route-diagnosis {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-warning);
+  border-left-width: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-bg);
+}
+
+.route-diagnosis__list {
+  margin: 0;
+  padding-left: var(--space-5, 1.5rem);
+}
+
+.route-diagnosis a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+/* ===== END route-comparison (task 10.4) ===== */
+
+/* ===== BEGIN diagnosis-kpis-gauges panels (task 10.5) ===== */
+.ops-stale,
+.ops-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: var(--font-size-sm);
+}
+.ops-stale {
+  border-style: dashed;
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.kpi-item {
+  min-width: 0;
+}
+
+.diag-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  min-width: 0;
+}
+.diag-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-border);
+  min-width: 0;
+}
+.diag-fact dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+.diag-fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.diag-fact__note,
+.diag-revision {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.diag-revision,
+.diag-boundary {
+  margin: 0;
+}
+.diag-boundary {
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 4px solid var(--color-warning);
+  background: var(--color-warning-bg);
+}
+.diag-subtitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.diag-table,
+.gauge-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+.diag-table th,
+.diag-table td,
+.gauge-table th,
+.gauge-table td {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  text-align: start;
+  vertical-align: middle;
+}
+.diag-table thead th,
+.gauge-table thead th {
+  background: var(--color-surface-raised);
+  font-weight: 600;
+}
+.diag-table td,
+.gauge-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-region {
+  max-height: min(32rem, 70vh);
+}
+.gauge-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.gauge-row__rank {
+  font-variant-numeric: tabular-nums;
+}
+.gauge-row__select {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  font-variant-numeric: tabular-nums;
+}
+.gauge-row--selected th,
+.gauge-row--selected td {
+  background: var(--color-selected-bg);
+}
+.gauge-row--selected th:first-child {
+  border-inline-start: 4px solid var(--color-selected);
+}
+.gauge-row__selected-mark {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gauge-summary {
+  margin: 0;
+}
+/* ===== END diagnosis-kpis-gauges panels (task 10.5) ===== */
+
+/* ===== BEGIN accessibility-and-responsive polish (task 11.2) ===== */
+
+/*
+ * Contrast notes (measured with WCAG 2.x relative luminance, see task 11.2 report):
+ * - body and muted text, and every status color, are >= 4.5:1 on bg, surface, raised and sunken;
+ * - status text on its own tinted background is >= 4.5:1 (lowest: error 4.60 on raised);
+ * - control borders (--color-border-strong) are >= 3:1 on every surface;
+ * - focus ring colors are >= 3:1 on every surface.
+ */
+
+/* --- Non-color pattern cues: dry hollow, frontier diagonal, submerged vertical, selected dots,
+       warning cross-hatch, error solid. Every status also has a text label and an icon glyph. --- */
+
+.status-chip::before,
+.status-swatch {
+  background-size: var(--status-pattern-size, auto);
+}
+
+.status-chip--selected,
+.status-swatch--selected {
+  --status-pattern: var(--pattern-selected);
+  --status-pattern-size: var(--pattern-selected-size);
+}
+
+.status-chip--warning,
+.status-swatch--warning {
+  --status-pattern: var(--pattern-warning);
+}
+
+.status-chip--error,
+.status-swatch--error {
+  --status-pattern: var(--pattern-error);
+}
+
+.status-chip {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* --- Banners: border style differs per tone (info solid, warning dashed, error double). --- */
+
+.banner--warning {
+  border-left-style: dashed;
+}
+
+.banner--error {
+  border-left-style: double;
+  border-left-width: 8px;
+}
+
+.banner--info {
+  border-left-style: solid;
+}
+
+.route-frontier--exposed {
+  border-left-style: dashed;
+}
+
+.route-diagnosis,
+.diag-boundary,
+.ops-stale {
+  border-left-style: dashed;
+}
+
+.route-card--flood-safe {
+  border-width: 2px;
+}
+
+/* --- Selected state: heavier text and a thicker ring, not only a tint. --- */
+
+[aria-pressed="true"],
+[aria-selected="true"],
+[aria-current="true"] {
+  font-weight: 700;
+}
+
+button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--color-selected);
+}
+
+.gauge-row--selected th:first-child {
+  border-inline-start-width: 6px;
+}
+
+/* --- Visible status region: icon prefix plus border style. The icon is decorative (empty alt). --- */
+
+.status-region--visible .status-region__text::before {
+  content: "\2139\00a0";
+  content: "\2139\00a0" / "";
+}
+
+.status-region--visible.status-region--alert {
+  border-left-width: 8px;
+  border-left-style: double;
+}
+
+.status-region--visible.status-region--alert .status-region__text::before {
+  content: "\2715\00a0";
+  content: "\2715\00a0" / "";
+}
+
+.status-region--visible .status-region__text {
+  overflow-wrap: anywhere;
+}
+
+/* --- Form text: placeholders keep the muted text color (>= 4.5:1), not the UA gray. --- */
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* --- Responsive: wrapping and containment from 320 to 2560 CSS px. --- */
+
+summary,
+td,
+th,
+caption,
+figcaption,
+.notice__title,
+.select__option-text,
+.metric-card__value,
+.status-chip__label,
+.app-header__status,
+.map-legend__text,
+.route-card__title {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/*
+ * .sr-only is position:absolute. Without a positioned ancestor, the per-row hints inside the
+ * 477-row gauge table escape the scroll region's clip and stretch the page (about 28,000px tall
+ * measured before this rule). The scroll region becomes their containing block.
+ */
+.scroll-region {
+  position: relative;
+}
+
+/* Tables keep readable columns and scroll inside .scroll-region instead of crushing numbers. */
+.gauge-table {
+  min-width: 36rem;
+}
+
+.diag-table {
+  min-width: 26rem;
+}
+
+.graph-status__table {
+  min-width: 22rem;
+}
+
+/* Identifiers and coordinates can be long digit runs: allow a break anywhere. */
+.route-card__ids dd,
+.diag-fact dd,
+.scenario-params__list dd,
+.route-frontier__ordinals {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.scenario-params__list > div {
+  flex-wrap: wrap;
+}
+
+.select__popup {
+  max-width: 100%;
+}
+
+/*
+ * The route panel sits in a half-width column at 48em to 75em, so the viewport media query for
+ * its three-column selector row squeezed each select to about 33px and pushed the clear
+ * button 15px past the viewport at 768px. Size it from the panel width instead.
+ */
+.route-comparison {
+  container-type: inline-size;
+}
+
+.route-selectors {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.route-selectors__swap {
+  align-self: auto;
+  justify-self: start;
+}
+
+@container (min-width: 36rem) {
+  .route-selectors {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .route-selectors__swap {
+    align-self: center;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 40em) {
+  /* Keep the legend from covering a short phone map. */
+  .map-legend {
+    max-height: 38%;
+    max-width: calc(100% - 2 * var(--space-2));
+  }
+
+  /* Both overlays start open: cap each so they cannot cover each other or the whole map. */
+  .map-controls {
+    max-height: 45%;
+    max-width: calc(100% - 4.5rem);
+  }
+
+  .workspace__map {
+    height: clamp(26rem, 70vh, 48rem);
+  }
+
+  .panel {
+    padding: var(--space-3);
+  }
+
+  .notice__header {
+    flex-direction: column;
+  }
+
+  .route-selectors__swap {
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 22.5em) {
+  /* 360px and below, down to 320px. */
+  .map-view__warning,
+  .map-view__warnings {
+    left: var(--space-2);
+    top: 3.5rem;
+  }
+
+  .map-view__warnings > .map-view__warning {
+    top: auto;
+    left: auto;
+  }
+
+  .metric-card__value {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Short landscape screens: the map should not fill the whole viewport. */
+@media (max-height: 30em) and (max-width: 74.99em) {
+  .workspace__map {
+    height: clamp(var(--map-min-height), 80vh, 48rem);
+  }
+}
+
+/* --- Higher contrast request: heavier non-color cues. --- */
+
+@media (prefers-contrast: more) {
+  .status-chip,
+  .banner,
+  .panel,
+  .route-card,
+  .metric-card {
+    border-width: 2px;
+  }
+
+  .banner {
+    border-left-width: 8px;
+  }
+
+  .map-legend,
+  .select__popup {
+    border-width: 2px;
+  }
+}
+
+/* --- Forced colors: system colors replace ours, so rely on text, icons, patterns, and borders. --- */
+
+@media (forced-colors: active) {
+  .banner,
+  .banner--warning,
+  .banner--error,
+  .banner--info,
+  .route-diagnosis,
+  .route-frontier--exposed,
+  .diag-boundary,
+  .ops-stale {
+    border-color: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-current="true"],
+  .gauge-row--selected td,
+  .gauge-row--selected th {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .status-chip,
+  .status-swatch {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  /* Gradients use currentcolor, so the pattern stays visible in the forced palette. */
+  .status-chip::before,
+  .status-swatch {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .map-legend,
+  .select__popup {
+    border-color: CanvasText;
+  }
+}
+
+/* ===== END accessibility-and-responsive polish (task 11.2) ===== */
+
+/* ===== BEGIN osm-basemap ===== */
+/* Canvas tiles carry explicit pixel sizes; the global canvas max-width rule must not shrink them. */
+.flood-basemap-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+.flood-map .leaflet-control-attribution {
+  font-size: 0.7rem;
+  max-width: 100%;
+}
+/* ===== END osm-basemap ===== */
+
+/* ===== BEGIN ui-refresh: header, presets, panels, telemetry, gauge table, map overlays ===== */
+
+/* ---------- Header ---------- */
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.app-brand__mark {
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgb(56 189 248 / 0.35));
+}
+
+.app-brand__title {
+  font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.5rem);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  background: linear-gradient(90deg, #f1f6fc 0%, #b8d9f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .app-brand__title {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+.app-header__status {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.app-header__presets {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  background: rgb(8 13 19 / 0.7);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill__dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-frontier);
+}
+
+.status-pill[data-state="ready"] .status-pill__dot {
+  background: var(--color-dry);
+  box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6);
+  animation: pill-pulse 2.4s ease-out infinite;
+}
+
+.status-pill[data-state="error"] .status-pill__dot {
+  background: var(--color-error);
+}
+
+@keyframes pill-pulse {
+  70% {
+    box-shadow: 0 0 0 0.5rem rgb(52 211 153 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(52 211 153 / 0);
+  }
+}
+
+/* ---------- Preset pills ---------- */
+
+.preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.preset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+button.preset-pill:hover:not(:disabled) {
+  background: #223045;
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+button.preset-pill[aria-pressed="true"] {
+  background: var(--gradient-brand);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgb(56 189 248 / 0.35);
+  color: var(--color-text-inverse);
+  font-weight: 750;
+}
+
+.preset-pill__check {
+  font-weight: 800;
+}
+
+.preset-pill--custom {
+  border-style: dashed;
+  color: var(--color-frontier);
+  background: var(--color-frontier-bg);
+  cursor: default;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  padding: var(--space-4);
+  background: var(--gradient-panel), var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.panel__title::before {
+  content: "";
+  flex: none;
+  width: 0.28rem;
+  height: 1.05em;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+}
+
+h3.panel__title {
+  font-size: var(--font-size-sm);
+}
+
+.map-host {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+button,
+select,
+input:not([type="range"], [type="checkbox"], [type="radio"]) {
+  border-radius: var(--radius-sm);
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+select,
+input:not([type="range"], [type="checkbox"], [type="radio"]) {
+  background-color: var(--color-surface-sunken);
+}
+
+/* ---------- Scenario controls ---------- */
+
+.scenario-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--color-surface-sunken);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.scenario-badge__dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-submerged);
+  box-shadow: 0 0 0 4px var(--color-submerged-bg);
+}
+
+.scenario-badge[data-level="clear"] .scenario-badge__dot {
+  background: var(--color-dry);
+  box-shadow: 0 0 0 4px var(--color-dry-bg);
+}
+
+.scenario-badge[data-level="unavailable"] .scenario-badge__dot {
+  background: var(--color-text-muted);
+  box-shadow: none;
+}
+
+.scenario-badge__name {
+  font-size: var(--font-size-md);
+}
+
+.scenario-badge__severity {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.6rem;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.severity-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25rem;
+  align-items: end;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.severity-row__value input {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Slider: the filled part shows the severity (set through --range-fill). */
+.scenario-controls input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: var(--touch-target);
+  background: transparent;
+  cursor: pointer;
+}
+
+.scenario-controls input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent) 0, var(--color-accent-2) var(--range-fill, 0%), #2a3a50 var(--range-fill, 0%));
+}
+
+.scenario-controls input[type="range"]::-moz-range-track {
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: #2a3a50;
+}
+
+.scenario-controls input[type="range"]::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+}
+
+.scenario-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: -0.45rem;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+}
+
+.scenario-controls input[type="range"]::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+}
+
+.scenario-controls input[type="range"]:disabled {
+  opacity: 0.5;
+}
+
+.scenario-advanced > summary,
+.graph-details__summary,
+.route-frontier__details > summary {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* ---------- Route comparison: telemetry ---------- */
+
+.route-telemetry {
+  min-width: 0;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.telemetry-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface-sunken);
+  border: var(--border-width) solid var(--color-border);
+  border-top: 3px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.telemetry-tile--warning {
+  border-top-color: var(--color-warning);
+}
+
+.telemetry-tile--ok {
+  border-top-color: var(--color-dry);
+}
+
+.telemetry-tile--muted {
+  border-top-color: var(--color-border);
+}
+
+.telemetry-tile__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.telemetry-tile__value {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.telemetry-tile--warning .telemetry-tile__value {
+  color: var(--color-warning);
+}
+
+.telemetry-tile__note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.route-card {
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.route-card__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.route-card__distance {
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.route-card__roads {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.route-card--baseline {
+  border-left: 4px solid var(--color-warning);
+}
+
+.route-card--flood-safe {
+  border-left: 4px solid var(--color-dry);
+}
+
+.route-selectors__swap {
+  min-height: 2.25rem;
+  padding-block: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Gauge table: four compact columns, no horizontal scroll ---------- */
+
+.gauge-region {
+  max-height: min(26rem, 60vh);
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+.gauge-table {
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.gauge-table th,
+.gauge-table td {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.gauge-table thead th {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gauge-table abbr {
+  text-decoration: none;
+}
+
+.gauge-table col.gauge-col-rank,
+.gauge-table th.gauge-col-rank {
+  width: 2.6rem;
+}
+
+.gauge-table th:nth-child(2) {
+  width: 22%;
+}
+
+.gauge-table th:nth-child(3) {
+  width: 28%;
+}
+
+.gauge-table tbody th {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gauge-row__select {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.gauge-row__intersection {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gauge-row__impact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.gauge-row__impact-length {
+  font-weight: 700;
+}
+
+.gauge-row__impact-edges {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.gauge-row__impact--none .gauge-row__impact-length {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+}
+
+.gauge-row__selected-mark {
+  display: block;
+  color: var(--color-selected);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* ---------- Graph details ---------- */
+
+.graph-details {
+  min-width: 0;
+}
+
+.graph-details__summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-2);
+}
+
+.graph-details[open] > .graph-details__summary {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Map overlays: compact controls, collapsible legend, popup ---------- */
+
+.map-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  top: var(--space-3);
+  right: var(--space-3);
+  width: auto;
+  max-width: min(15rem, calc(100% - 2 * var(--space-3)));
+  padding: var(--space-1);
+  background: var(--color-surface-glass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(8px);
+}
+
+.map-controls__row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+}
+
+.map-controls__button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.map-controls__more {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.map-controls__summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-controls__body {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+
+.map-controls__button--wide {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  text-align: left;
+}
+
+.map-legend {
+  bottom: var(--space-3);
+  left: var(--space-3);
+  max-width: min(17rem, calc(100% - 2 * var(--space-3)));
+  padding: 0;
+  background: var(--color-surface-glass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(8px);
+}
+
+.map-legend > details {
+  padding: 0 var(--space-3);
+}
+
+.map-legend > details[open] {
+  padding-bottom: var(--space-3);
+}
+
+.map-legend__summary {
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.map-legend__summary::-webkit-details-marker {
+  display: none;
+}
+
+.map-legend__summary::after {
+  content: "\25B8";
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  transition: transform 120ms ease;
+}
+
+.map-legend > details[open] > .map-legend__summary::after {
+  transform: rotate(90deg);
+}
+
+.map-legend__icon {
+  width: 1.1rem;
+  height: 0.65rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-dry) 0 33%, var(--color-frontier) 33% 66%, var(--color-submerged) 66%);
+}
+
+.map-legend__item {
+  font-size: var(--font-size-xs);
+}
+
+/* Leaflet popup with the Set as Origin / Set as Destination buttons. */
+.flood-popup .leaflet-popup-content-wrapper {
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+
+.flood-popup .leaflet-popup-tip {
+  background: var(--color-bg-elevated);
+  border: var(--border-width) solid var(--color-border-strong);
+}
+
+.flood-popup .leaflet-popup-content {
+  margin: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.flood-popup a.leaflet-popup-close-button {
+  color: var(--color-text-muted);
+}
+
+.intersection-popup {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.intersection-popup p {
+  margin: 0;
+}
+
+.intersection-popup__title {
+  font-size: var(--font-size-md);
+}
+
+.intersection-popup__detail {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.intersection-popup__state--flooded {
+  color: var(--color-submerged);
+  font-weight: 600;
+}
+
+.intersection-popup__actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.intersection-popup__button {
+  min-height: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.intersection-popup__button--origin {
+  border-color: var(--color-selected);
+}
+
+.intersection-popup__button--destination {
+  border-color: var(--color-accent);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 40em) {
+  .app-header__presets,
+  .preset-pills {
+    justify-content: flex-start;
+  }
+
+  .status-pill {
+    white-space: normal;
+  }
+
+  .map-controls {
+    max-height: none;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== END ui-refresh ===== */
+
+/* ===== BEGIN light-map HUD: controls, legend, popups, tooltips (CARTO Voyager) ===== */
+
+.map-controls,
+.map-legend {
+  background: rgb(255 255 255 / 0.95);
+  color: #0f172a;
+  border: var(--border-width) solid #cbd5e1;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.2);
+  backdrop-filter: blur(6px);
+}
+
+/* Top-right controls: zoom, reset, and the collapsed map-center tools. Nothing wraps or clips. */
+.map-controls {
+  padding: var(--space-2);
+  gap: var(--space-2);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-3));
+  white-space: nowrap;
+}
+
+.map-controls button {
+  background: #ffffff;
+  color: #0f172a;
+  border: var(--border-width) solid #cbd5e1;
+}
+
+.map-controls button:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #0284c7;
+}
+
+.map-controls__button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding-inline: var(--space-2);
+}
+
+.map-controls__more {
+  border-top-color: #e2e8f0;
+}
+
+.map-controls__summary {
+  padding-inline: var(--space-2);
+  color: #334155;
+  white-space: nowrap;
+}
+
+.map-controls__body .map-controls__button--wide {
+  white-space: normal;
+  max-width: 15rem;
+}
+
+/* Bottom-left legend pill: collapsed by default, full padding, one line per entry. */
+.map-legend {
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-3));
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+}
+
+.map-legend > details {
+  padding: 0 var(--space-4);
+}
+
+.map-legend > details[open] {
+  padding-bottom: var(--space-3);
+}
+
+.map-legend__summary {
+  min-height: 2.5rem;
+  padding-block: var(--space-1);
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.map-legend__summary::after {
+  margin-inline-start: var(--space-4);
+  color: #64748b;
+}
+
+.map-legend__heading,
+.map-legend__pattern {
+  color: #64748b;
+}
+
+.map-legend__swatch {
+  color: #0f172a;
+}
+
+.map-legend__item {
+  white-space: nowrap;
+}
+
+.map-legend__text,
+.map-legend__label {
+  overflow-wrap: normal;
+}
+
+.map-legend__mesh {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid #e2e8f0;
+  color: #334155;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-legend__mesh input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #0284c7;
+}
+
+.map-legend {
+  color-scheme: light;
+}
+
+/* Shown only while no CARTO key is configured (without a key the street map tiles are a notice). */
+.map-key-notice {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-3);
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100% - 22rem);
+  min-width: 14rem;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  transform: translateX(-50%);
+  background: #fffbeb;
+  color: #78350f;
+  border: var(--border-width) solid #f59e0b;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.2);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+
+.map-key-notice code {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* Popups and tooltips: crisp white cards. */
+.flood-popup .leaflet-popup-content-wrapper {
+  background: #ffffff;
+  color: #0f172a;
+  border: var(--border-width) solid #cbd5e1;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 22px rgb(15 23 42 / 0.28);
+}
+
+.flood-popup .leaflet-popup-tip {
+  background: #ffffff;
+  border: var(--border-width) solid #cbd5e1;
+}
+
+.flood-popup a.leaflet-popup-close-button {
+  color: #64748b;
+}
+
+.intersection-popup__detail {
+  color: #64748b;
+}
+
+.intersection-popup__state--flooded {
+  color: #0369a1;
+}
+
+.gauge-popup__impact {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.intersection-popup__button {
+  background: #ffffff;
+  color: #ffffff;
+  border: 0;
+  white-space: nowrap;
+}
+
+.intersection-popup__button--origin {
+  background: #059669;
+}
+
+.intersection-popup__button--destination {
+  background: #dc2626;
+}
+
+button.intersection-popup__button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: transparent;
+}
+
+.leaflet-tooltip.flood-tooltip {
+  padding: var(--space-1) var(--space-2);
+  background: #0f172a;
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.4);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip-top.flood-tooltip::before {
+  border-top-color: #0f172a;
+}
+
+/* ===== END light-map HUD ===== */
+
+/* ---------- Non_Map_Detail_Surface (selection details without the map) ---------- */
+
+.detail-surface {
+  min-width: 0;
+}
+
+.detail-surface__entry {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.detail-surface__title {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.detail-surface__facts {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.detail-surface__fact--flooded {
+  font-weight: 600;
+}
+
+.detail-surface__empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1118" />
+    <meta
+      name="description"
+      content="Asheville Flood Response Router: flood-aware emergency routing for Helene-scale flooding."
+    />
+    <title>Asheville Flood Response Router</title>
+  </head>
+  <body>
+    <!--
+      #root is the stable host for the boot, error, and ready states. The static
+      fallback below paints before the script runs and is replaced when React mounts.
+    -->
+    <div id="root">
+      <div class="app-shell app-shell--boot" role="status">
+        <p class="boot-message">Loading Asheville Flood Response Router&hellip;</p>
+      </div>
+    </div>
+    <noscript>
+      <div class="app-shell app-shell--boot" role="alert">
+        <p class="boot-message boot-message--error">
+          This application requires JavaScript and WebAssembly. Enable JavaScript and reload the page.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

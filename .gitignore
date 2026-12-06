@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Secrets: never commit. Keep the example files (.env.example) tracked.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.auth-token
+*.key
+*.pem
+
+# ---------------------------------------------------------------------------
+# Dependencies and build output
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Test and browser-automation artifacts
+# ---------------------------------------------------------------------------
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# ---------------------------------------------------------------------------
+# Local scratch, logs, and screenshots
+# ---------------------------------------------------------------------------
+.tmp/
+*.log
+*.png
+!public/**/*.png
+*.bak.*
+
+# ---------------------------------------------------------------------------
+# Local databases and large raw inputs
+# (graph-compact.rl is the audited source and stays tracked; the manifest hashes it.)
+# ---------------------------------------------------------------------------
+graph.rl
+*.rl.lock
+*.osm.pbf
+
+# ---------------------------------------------------------------------------
+# Agent workflow run artifacts (specs in .kiro/specs stay tracked)
+# ---------------------------------------------------------------------------
+.agents/tasks/
+.agents/reviews/
+.worktrees/
+.kiro/settings/mcp.json
+
+# ---------------------------------------------------------------------------
+# Editors and OS files
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

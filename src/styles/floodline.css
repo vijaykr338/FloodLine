@@ -1,0 +1,529 @@
+/*
+ * FloodLine panel (src/features/floodline/FloodLinePanel.tsx; task 8.2).
+ *
+ * Panel-internal styles only. Layout tracks and the workspace slot live in emergency.css. Every value
+ * is an existing design token (`--color-*`, `--space-*`, `--radius-*`, `--border-width`,
+ * `--focus-ring-*`, `--touch-target`, `--font-*`); there is no fixed width, so the panel shrinks
+ * (`min-width: 0`) and long identifiers and responses wrap inside it. Each rule is scoped under
+ * `.floodline`, which keeps it ahead of the generic `button`/`[aria-pressed]` rules whichever
+ * stylesheet loads first.
+ *
+ * Status is never color alone: every state carries a text word, an icon glyph, and a border shape
+ * (solid = current/complete, dashed = pending/out of date, dotted = unavailable, inset bar = selected).
+ */
+
+.floodline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.floodline__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-block-end: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.floodline > .floodline__section:last-child {
+  padding-block-end: 0;
+  border-bottom: 0;
+}
+
+.floodline .floodline__heading {
+  font-size: var(--font-size-md);
+}
+
+.floodline .floodline__subheading {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.floodline .floodline__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.floodline .floodline__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* ---------- 1. Header and revision ---------- */
+
+.floodline .floodline__header {
+  gap: var(--space-2);
+}
+
+.floodline .floodline__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.floodline .floodline__title {
+  margin: 0;
+}
+
+.floodline .floodline__descriptor {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.floodline .floodline__revisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.floodline .floodline__revision {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.floodline .floodline__revision[data-revision="stress"] {
+  border-style: dashed;
+}
+
+.floodline .floodline__reset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+/* ---------- Shared controls ---------- */
+
+.floodline .floodline__button {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-weight: 600;
+}
+
+.floodline .floodline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.floodline .floodline__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.floodline .floodline__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.floodline .floodline__field label {
+  font-weight: 600;
+}
+
+.floodline .floodline__field input {
+  width: 100%;
+}
+
+.floodline .floodline__field input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-style: dashed;
+}
+
+.floodline .floodline__notice {
+  display: block;
+}
+
+.floodline .floodline__state {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid currentcolor;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.floodline .floodline__message {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) dashed var(--color-error);
+  border-radius: var(--radius-sm);
+  background: var(--color-error-bg);
+  font-size: var(--font-size-sm);
+}
+
+.floodline .floodline__pending {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- 2. Stage stepper ---------- */
+
+.floodline .floodline__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--touch-target) * 3), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floodline .floodline__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.floodline .floodline__step-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-target);
+  text-align: start;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+.floodline .floodline__step-position {
+  flex: none;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.floodline .floodline__step-label {
+  font-weight: 600;
+}
+
+.floodline .floodline__step-status {
+  margin-inline-start: auto;
+  font-size: var(--font-size-xs);
+}
+
+.floodline .floodline__step[data-status="pending"] .floodline__step-button {
+  border-style: dashed;
+}
+
+.floodline .floodline__step[data-status="unavailable"] .floodline__step-button {
+  border-style: dotted;
+}
+
+.floodline .floodline__step-button[aria-current="step"] {
+  border-color: var(--color-selected);
+  background: var(--color-selected-bg);
+  box-shadow: inset var(--space-1) 0 0 var(--color-selected);
+}
+
+.floodline .floodline__step-detail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* ---------- 3. Stress controls and Disruption_Banner ---------- */
+
+.floodline .floodline__banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.floodline .floodline__banner[data-active="true"] {
+  border-style: dashed;
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.floodline .floodline__banner-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.floodline .floodline__banner-count {
+  margin: 0;
+}
+
+.floodline .floodline__disabled-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floodline .floodline__disabled-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.floodline .floodline__disabled-text {
+  /* Full row first so the identifier never wraps beside the restore button; the button wraps below. */
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 4. Evidence and decision ---------- */
+
+.floodline .floodline__status {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: var(--font-size-sm);
+}
+
+.floodline .floodline__status[data-status="pending"] {
+  border-style: dashed;
+}
+
+.floodline .floodline__status[data-status="failed"] {
+  border-style: double;
+  border-color: var(--color-error);
+}
+
+.floodline .floodline__status[data-status="unavailable"] {
+  border-style: dotted;
+}
+
+.floodline .floodline__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.floodline .floodline__fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.floodline .floodline__fact dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.floodline .floodline__fact dd {
+  margin: 0;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.floodline .floodline__facts[data-stale="true"] .floodline__fact dd {
+  font-style: italic;
+}
+
+.floodline .floodline__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floodline .floodline__scroll {
+  max-height: calc(var(--touch-target) * 8);
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.floodline .floodline__candidate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-target);
+  text-align: start;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+.floodline .floodline__candidate-text {
+  flex: 1 1 var(--touch-target);
+  min-width: 0;
+}
+
+.floodline .floodline__marker {
+  flex: none;
+}
+
+.floodline .floodline__candidate[aria-pressed="true"] {
+  border-color: var(--color-selected);
+  background: var(--color-selected-bg);
+  box-shadow: inset var(--space-1) 0 0 var(--color-selected);
+}
+
+.floodline .floodline__decide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.floodline .floodline__decide[data-stage-current="true"] {
+  border-color: var(--color-selected);
+  box-shadow: inset var(--space-1) 0 0 var(--color-selected);
+}
+
+/* ---------- 5. Command and latest response ---------- */
+
+.floodline .floodline__examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floodline .floodline__example {
+  padding-inline: var(--space-3);
+  border-style: dashed;
+}
+
+.floodline .floodline__response {
+  min-width: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.floodline .floodline__pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.floodline .floodline__pair dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.floodline .floodline__pair dd {
+  margin: 0 0 var(--space-2);
+  min-width: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Contrast, forced colors, motion ---------- */
+
+@media (prefers-contrast: more) {
+  .floodline .floodline__button,
+  .floodline .floodline__step-button,
+  .floodline .floodline__candidate,
+  .floodline .floodline__banner,
+  .floodline .floodline__response,
+  .floodline .floodline__decide,
+  .floodline .floodline__status {
+    border-color: var(--color-text);
+  }
+}
+
+@media (forced-colors: active) {
+  .floodline .floodline__step-button[aria-current="step"],
+  .floodline .floodline__candidate[aria-pressed="true"],
+  .floodline .floodline__decide[data-stage-current="true"] {
+    border-color: Highlight;
+    forced-color-adjust: auto;
+  }
+
+  .floodline .floodline__banner,
+  .floodline .floodline__banner[data-active="true"],
+  .floodline .floodline__message,
+  .floodline .floodline__status,
+  .floodline .floodline__response,
+  .floodline .floodline__decide {
+    border-color: CanvasText;
+  }
+
+  .floodline .floodline__button:focus-visible,
+  .floodline .floodline__step-button:focus-visible,
+  .floodline .floodline__candidate:focus-visible,
+  .floodline .floodline__example:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floodline,
+  .floodline * {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
+
+.floodline .floodline__examples-disclosure > summary {
+  cursor: pointer;
+}
+
+.floodline .floodline__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.floodline .floodline__chip {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  font-weight: 600;
+  cursor: pointer;
+}
+.floodline .floodline__chip[aria-pressed="true"] {
+  font-weight: 700;
+  border-style: dashed;
+}
+.floodline .floodline__chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

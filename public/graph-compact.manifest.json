@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "e7ce06e39c037e6b7c8a62ff315f5d84bae54facfa1922a29686160b613e7837",
+  "relateVersion": "1.5.0",
+  "packageVersion": "1.5.0",
+  "counts": {
+    "intersections": 20896,
+    "gauges": 477,
+    "roads": 46401,
+    "floods": 477
+  },
+  "recordCounts": {
+    "intersections": 20896,
+    "gauges": 477,
+    "roads": 46401,
+    "floods": 477
+  },
+  "coordinateBounds": {
+    "minLat": 35.38776,
+    "maxLat": 35.77269,
+    "minLon": -82.70202,
+    "maxLon": -82.20822
+  },
+  "componentCount": 150,
+  "contractVersion": "1.0.0",
+  "source": {
+    "file": "graph-compact.rl",
+    "sha256": "e7ce06e39c037e6b7c8a62ff315f5d84bae54facfa1922a29686160b613e7837",
+    "bytes": 1572864
+  },
+  "componentSummary": {
+    "verifiedComponentCount": 150,
+    "componentIdRange": {
+      "min": -1,
+      "max": 148
+    }
+  },
+  "roadStatusCounts": {
+    "dry": 44910,
+    "frontier": 1261,
+    "submerged": 230
+  },
+  "records": {
+    "file": "graph-compact.records.json",
+    "sha256": "f5bf249f52ba27f2e6a2abac1274913a756c39ba2b639523798dda18ece171b2",
+    "bytes": 7565064
+  }
+}

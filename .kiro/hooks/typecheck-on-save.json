@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Typecheck TypeScript changes",
+      "description": "Run the project's existing TypeScript checks after source, script, or test changes.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[/\\\\])(src|scripts|tests)[/\\\\].*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run typecheck"
+      },
+      "timeout": 120
+    }
+  ]
+}

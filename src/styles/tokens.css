@@ -1,0 +1,125 @@
+/*
+ * Design tokens for the dark emergency-operations theme.
+ * Status hues are kept distinct in hue and luminance; every status also needs a
+ * text label, icon, or pattern in markup (see --pattern-* and .status-chip in emergency.css).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg: #0b1118;
+  --color-bg-elevated: #0f1620;
+  --color-surface: #121a24;
+  --color-surface-raised: #1a2432;
+  --color-surface-glass: rgb(15 22 32 / 0.88);
+  --color-surface-sunken: #080d13;
+  --color-border: #2c3a4d; /* decorative dividers only; controls use --color-border-strong */
+  --color-border-strong: #647893; /* >= 3:1 on every surface (UI component boundary) */
+
+  /* Text (all >= 4.5:1 on --color-bg and --color-surface) */
+  --color-text: #e8eef6;
+  --color-text-muted: #a3b2c5;
+  --color-text-inverse: #0b1118;
+
+  /* Road and flood status */
+  --color-dry: #34d399;
+  --color-frontier: #f59e0b;
+  --color-submerged: #f87171;
+
+  /* Brand accents (decorative; text on them uses --color-text-inverse) */
+  --color-accent: #38bdf8;
+  --color-accent-2: #818cf8;
+  --gradient-brand: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  --gradient-panel: linear-gradient(180deg, rgb(26 36 50 / 0.55) 0%, rgb(18 26 36 / 0) 60%);
+
+  /* Interaction and feedback */
+  --color-selected: #e879f9;
+  --color-warning: #fb923c;
+  --color-error: #ff6b6b;
+  --color-focus: #ffffff;
+  --color-focus-ring: #e879f9;
+
+  /* Tinted backgrounds for status chips and banners */
+  --color-dry-bg: rgb(52 211 153 / 0.14);
+  --color-frontier-bg: rgb(245 158 11 / 0.16);
+  --color-submerged-bg: rgb(248 113 113 / 0.16);
+  --color-selected-bg: rgb(232 121 249 / 0.16);
+  --color-warning-bg: rgb(251 146 60 / 0.16);
+  --color-error-bg: rgb(255 107 107 / 0.16);
+
+  /* Non-color cues for status (backgrounds for swatches and chips) */
+  --pattern-dry: none;
+  --pattern-frontier: repeating-linear-gradient(
+    45deg,
+    currentcolor 0 2px,
+    transparent 2px 6px
+  );
+  --pattern-submerged: repeating-linear-gradient(
+    90deg,
+    currentcolor 0 2px,
+    transparent 2px 5px
+  );
+  /* selected: dots; warning: cross-hatch; error: solid fill (dry stays hollow). */
+  --pattern-selected: radial-gradient(circle at center, currentcolor 0 1.5px, transparent 2px);
+  --pattern-selected-size: 5px 5px;
+  --pattern-warning:
+    repeating-linear-gradient(45deg, currentcolor 0 1.5px, transparent 1.5px 5px),
+    repeating-linear-gradient(-45deg, currentcolor 0 1.5px, transparent 1.5px 5px);
+  --pattern-error: linear-gradient(currentcolor, currentcolor);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --font-size-xl: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+  --line-height: 1.5;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Shape and elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 18px rgb(0 0 0 / 0.28);
+  --shadow-float: 0 2px 4px rgb(0 0 0 / 0.45), 0 10px 28px rgb(0 0 0 / 0.4);
+
+  /* Focus */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Layout */
+  --layout-max-width: 160rem;
+  --header-height: 4rem;
+  --sidebar-width: clamp(24rem, 28vw, 31rem);
+  --layout-gutter: clamp(0.5rem, 0.25rem + 1.2vw, 1.5rem);
+  --map-min-height: 20rem;
+  --touch-target: 2.75rem;
+}
+
+/* Higher contrast on request: brighter borders and muted text, thicker focus ring. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #7d92ad;
+    --color-border-strong: #b6c6da;
+    --color-text-muted: #cdd8e6;
+    --focus-ring-width: 4px;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-focus: Highlight;
+    --color-focus-ring: Highlight;
+  }
+}

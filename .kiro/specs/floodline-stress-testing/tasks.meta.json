@@ -1,0 +1,841 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Inspect `src/app`, `src/scenario`, `src/analysis`, `src/map`, `src/features`, `src/ui`, existing test harnesses, and `scripts/preflightChokepoints.ts`; add `src/testFixtures/floodlineFixtures.ts` and a focused seam test.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455467704
+      },
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455477761
+      },
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455493870
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796455576903
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456071874
+      }
+    ],
+    "1.2 Extend `src/testFixtures/graphGenerators.ts`, `src/testFixtures/scenarioGenerators.ts`, and `tests/property/propertyTestHelpers.ts` with bounded directed multigraph, self-loop, disconnected-component, equal-cost route, invalid-coordinate, flooded/disabled-overlap, endpoint, and superseded-request fixtures.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455467768
+      },
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455478263
+      },
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455495093
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796455577022
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456072969
+      }
+    ],
+    "1.3 Add deterministic fixture kinds and injection seams for `graph-unavailable`, `graph-ready`, `analysis-pending`, `stale-retained-values`, `current-key-error`, `no-current-flood-safe-route`, `no-active-lcc`, and `no-articulation-candidate`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455467877
+      },
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455479163
+      },
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455495957
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796455577123
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456073836
+      }
+    ],
+    "1.4 Add mandatory fixture-injection tests covering all required fixture kinds, fixed revisions, expected announcements, typed error/empty reasons, recovery actions, and preservation of injected state across reducer and executor calls.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455467934
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456079632
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456323763
+      }
+    ],
+    "1.5 Add the property test for **Property 15: Deterministic fixtures reproduce declared states**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455467984
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456080063
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456324440
+      }
+    ],
+    "2.1 Add immutable `StressOverlay`, `CompositeOverlay`, mutation error, and transition types to `src/scenario/scenarioTypes.ts`; implement `src/scenario/stressController.ts` and re-export its public boundary from `src/scenario/scenarioController.ts`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468039
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456328124
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456467617
+      }
+    ],
+    "2.2 Add mandatory unit tests for validation, immutable set identity, sorted IDs, duplicate/no-op operations, restore-all, unknown IDs, invalid IDs, composite road/node filtering, flooded-and-disabled overlap, self-loops, parallel ROAD ordinals, and incident-road exclusion.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468089
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456471735
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456616045
+      }
+    ],
+    "2.3 Add the property test for **Property 1: Stress mutations preserve immutable inputs**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468159
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456471849
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456616127
+      }
+    ],
+    "2.4 Add the property test for **Property 2: Stress mutation idempotence and revision discipline**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468259
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456472632
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456616209
+      }
+    ],
+    "2.5 Add the property test for **Property 3: Composite network excludes disabled intersections and incident roads**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468303
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456473169
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456616462
+      }
+    ],
+    "3.1 Extend `src/analysis/connectedComponents.ts`, `src/analysis/shortestPath.ts`, and `src/analysis/routingEngine.ts` to accept composite activity or an optional stress overlay.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468362
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456623200
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456981153
+      }
+    ],
+    "3.2 Extend `src/analysis/fragmentationKpis.ts`, `src/analysis/isolationDiagnosis.ts`, and `src/analysis/gaugeRanking.ts` with stress-aware accounting and revision stamps.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468406
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456984558
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457322280
+      }
+    ],
+    "3.3 Add mandatory unit tests for disabled route exclusion, frontier/submerged semantics, weak-versus-directed connectivity, KPI conservation, unchanged ranking values, topology-preserving stress changes, isolation fields, source-data separation, and stale-value wrappers.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468456
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457328095
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457596492
+      }
+    ],
+    "3.4 Add the property test for **Property 4: Composite component and KPI conservation**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468512
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457328574
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457597238
+      }
+    ],
+    "3.5 Add the property test for **Property 5: Topology-preserving stress changes preserve analysis values**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468568
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457329066
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457597877
+      }
+    ],
+    "4.1 Create `src/analysis/chokepointDiscovery.ts` with iterative multigraph Tarjan analysis over the selected largest weak component.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468614
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457602716
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457776745
+      }
+    ],
+    "4.2 Create `src/analysis/routeImpact.ts` and integrate candidate probing with the routing executor.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468664
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457780136
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458114284
+      }
+    ],
+    "4.3 Add mandatory unit tests for LCC tie-breaking, iterative Tarjan frames, self-loops, parallel edges, empty results, candidate ordering, deduplicated articulation-plus-route-intermediate union probing, endpoint closures, loop-corridor detours including fixture `169723693` (+1.63 km), global hard cuts including fixture `169596451`, 500-meter threshold boundaries, unavailable routes, and impact precedence.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468713
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458119714
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458450005
+      }
+    ],
+    "4.4 Add the property test for **Property 6: Tarjan discovery is deterministic and reference-equivalent**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468756
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458120160
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458451053
+      }
+    ],
+    "4.5 Add the property test for **Property 7: Route-aware classification obeys precedence**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468803
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458120769
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458451740
+      }
+    ],
+    "5.1 Extend `src/app/appState.ts` and `src/app/appReducer.ts` with `StateFreshnessKey`, `FloodLineState`, atomic `FloodLineAnalysisResult`, explicit stage/stress/candidate/gauge/intent actions, and stress-aware result invalidation.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468852
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458456934
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796459507112
+      }
+    ],
+    "5.2 Extend `src/analysis/analysisCoordinator.ts` and its request/result contract with stress overlay, origin/destination identity, request tokens, phase timings, and current-key checks.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468908
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796459507751
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460128403
+      }
+    ],
+    "5.3 Add pure selectors and announcements in `src/app/selectors.ts` and `src/app/announcements.ts`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455468998
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796459518769
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460594543
+      }
+    ],
+    "5.4 Add mandatory unit tests for reducer actions, invalid/no-op preservation, stage prerequisites, restore/reset scope, exact `latestResponse` field naming and sole-field invariant, reset clearing behavior, matching/mismatching freshness keys, atomic result replacement, stale markers, analysis errors, selector disclosure, gauge summaries, and announcement priority.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469056
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460600473
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460938462
+      }
+    ],
+    "5.5 Add the property test for **Property 8: Freshness prevents superseded state replacement**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469113
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460600559
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460939003
+      }
+    ],
+    "5.6 Add the property test for **Property 9: Stage and reset transitions preserve or restore the correct scope**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469168
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460601074
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460939771
+      }
+    ],
+    "6.1 Extend `src/map/mapLayers.ts` with `stressPane` and `discoveryPane`, disabled-intersection, disabled-road, and chokepoint descriptors, deterministic sorting, non-color cues, invalid-coordinate omission counts, and incident-road projection.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469222
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460948844
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796461248845
+      }
+    ],
+    "6.2 Extend `src/map/leafletController.ts`, `src/map/MapView.tsx`, and `src/map/mapSelection.ts` with keyed disabled-road, disabled-marker, and discovered-candidate layer sets, RAF-coalesced updates, map/list/keyboard selection parity, and legend/omission rendering.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469269
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796461254627
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462190646
+      }
+    ],
+    "6.3 Extend intersection and gauge detail surfaces through the existing `openIntersectionPopup` and `openGaugePopup` paths and add the `Non_Map_Detail_Surface`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469315
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462191165
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462700353
+      }
+    ],
+    "6.4 Add mandatory unit and component tests for descriptor filtering, popup/detail view models, DOM text safety, invalid-coordinate retention and Non_Map_Detail_Surface parity, keyed layer updates, explicit `clear()` calls for every keyed set, stale marker removal, restore/reset/empty cleanup, destroy cleanup, late-update rejection, keyboard activation, focus/status text, legend cues, and map callback identifiers.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469373
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462706010
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463332873
+      }
+    ],
+    "6.5 Add the property test for **Property 11: Coordinate filtering isolates only map rendering**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469422
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462706136
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463333597
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463352993
+      }
+    ],
+    "6.6 Add the property test for **Property 12: Map, list, and gauge selection use one local contract**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469465
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462706769
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463343503
+      }
+    ],
+    "6.7 Add the property test for **Property 14: Keyed map layers cannot survive clear or destruction**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469508
+      },
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796462707291
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463343596
+      }
+    ],
+    "7.1 Create `src/features/floodline/intentParser.ts` with the documented finite grammar and `src/features/floodline/groundedResponse.ts` with bounded state-only formatting.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469562
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463360082
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463675643
+      }
+    ],
+    "7.2 Add mandatory unit tests for normalization, supported and unsupported grammar, malformed/unknown IDs, dispatch equivalence, grounding, unavailable reasons, Unicode response caps, ten-item truncation, exact `latestResponse` pair replacement, no-history behavior, and deterministic output.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469641
+      }
+    ],
+    "7.3 Add the property test for **Property 10: Intent parsing and grounded responses are deterministic and bounded**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469688
+      }
+    ],
+    "7.4 Create `src/features/floodline/nvidiaIntentAdapter.ts` and configure the Vite development/preview proxy for optional NVIDIA NIM resolution.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469738
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463360170
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463882268
+      }
+    ],
+    "8.1 Integrate the FloodLine slot into `src/ui/EmergencyLayout.tsx` and implement the exact responsive tracks in `src/styles/emergency.css`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469786
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463882526
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796464308866
+      }
+    ],
+    "8.2 Create `src/features/floodline/FloodLinePanel.tsx` as a presentational component with five stable sections in the same DOM order at every breakpoint.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469831
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463887710
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796464308986
+      }
+    ],
+    "8.3 Wire `src/app/App.tsx`, `src/features/gauges/GaugeRankingPanel.tsx` where needed, and FloodLine styles to selector/reducer/map seams.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469877
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796464313763
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796465133879
+      }
+    ],
+    "8.4 Add mandatory component tests for five-section order, header/revision/reset behavior, reset clearing `latestResponse`, stage prerequisites and semantic states, disruption-banner actions, evidence disclosure, selected-candidate decision details, latest-response replacement, tokenized status cues, gauge pointer/Enter/Space/arrow actions, detail-model parity, Non_Map_Detail_Surface behavior, stale/pending/error notices, and responsive panel semantics.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469927
+      }
+    ],
+    "8.5 Add the property test for **Property 13: Responsive layout changes arrangement without changing state**.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455469981
+      }
+    ],
+    "9.1 Create `src/analysis/preflightAnalysis.ts` as the UI-independent preflight seam.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470060
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796465139589
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796465403214
+      }
+    ],
+    "9.2 Refactor `scripts/preflightChokepoints.ts` into a thin CLI adapter over `preflightAnalysis` and expose the exact command `npm exec -- tsx scripts/preflightChokepoints.ts`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470106
+      },
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796465403956
+      }
+    ],
+    "9.3 Add mandatory preflight integration and CLI tests.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470166
+      }
+    ],
+    "10.1 Add a mandatory integration fixture-session suite proving one disabled intersection affects both route variants, composite connectivity, KPIs, isolation diagnosis, chokepoint discovery, map selection, marker lifecycle, and stale-result rejection without changing the graph snapshot or RelateDB boundary.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470217
+      }
+    ],
+    "10.2 Extend `tests/browser` with production-preview Playwright coverage at `1440x900`, `1280x800`, and `390x844`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470265
+      }
+    ],
+    "10.3 Extend `tests/browser/performance.spec.ts` to collect at least 30 warm samples and report p95 for map warm render, scenario-wide KPI paint, route/isolation completion, and complete chokepoint discovery.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470315
+      }
+    ],
+    "10.4 Implement and test the measurable performance go/no-go decision with `Analysis_Executor_Contingency`.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470379
+      }
+    ],
+    "11.1 Update `scripts/verifyProduction.ts` and package scripts only as needed to run graph verification, typecheck, unit/property/integration tests, the exact preflight command, build, performance/browser checks, and production checks in a known order.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470436
+      }
+    ],
+    "11.2 Run the final required verification sequence and fix implementation or test failures before completion: `npm run typecheck`, `npm run test -- --run`, `npm exec -- tsx scripts/preflightChokepoints.ts`, `npm run build`, `npm run verify:production`, and the required browser/performance checks.": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470507
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "10b41600-48d8-46d5-8a62-4a35bc7b2819",
+        "chatSessionId": "sess_f6615e2a-0b3e-453e-b674-2f2da1f8aaf7",
+        "timestamp": 1796455470558
+      }
+    ],
+    "1. Establish FloodLine seams and deterministic fixtures": [
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456324520
+      }
+    ],
+    "2. Implement stress state, mutations, and composite activity": [
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796456616523
+      }
+    ],
+    "3. Thread stress through classification, routes, components, KPIs, ranking, and diagnosis": [
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796457597938
+      }
+    ],
+    "4. Implement deterministic LCC chokepoint discovery and route-aware probes": [
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796458451801
+      }
+    ],
+    "5. Add reducer state, freshness keys, coordinator, selectors, and bounded latest response": [
+      {
+        "executionId": "eee93528-bf30-4153-9523-17a1ee664d85",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796460939836
+      }
+    ],
+    "6. Add map descriptors, shared detail surfaces, selection parity, and complete layer lifecycle cleanup": [
+      {
+        "executionId": "3d261f98-be2a-4eb3-9876-2ecdf56e302b",
+        "chatSessionId": "sess_2638123c-22dc-4deb-bf84-ec1077c5e1ee",
+        "timestamp": 1796463353079
+      }
+    ]
+  }
+}

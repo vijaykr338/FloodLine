@@ -1,0 +1,807 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Update `package.json` and `package-lock.json` with the React, React DOM, Leaflet, Vite, TypeScript, `fast-check`, Playwright, and test-runner dependencies required by the design; add `dev`, `build`, `typecheck`, `test`, `test:e2e`, `verify:graph`, and production-preview scripts without removing `@relate/relate-wasm@1.5.0`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360054845
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360064165
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360400210
+      }
+    ],
+    "1.2 Create `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `playwright.config.ts`, and test-runner configuration with strict application typechecking, browser asset handling, test discovery, and a production-preview command.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360054951
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360064820
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360400992
+      }
+    ],
+    "1.3 Create `index.html`, `src/main.tsx`, `src/styles/tokens.css`, and `src/styles/emergency.css` with a minimal mount point, dark emergency theme tokens, responsive layout primitives, and base focus styles.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055003
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360065509
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360401723
+      }
+    ],
+    "2.1 Implement `scripts/exportVerifiedGraph.ts` to read `graph-compact.rl` through Relate CLI v1.5.0 in read-only mode and emit `public/graph-compact.records.json` plus `public/graph-compact.manifest.json`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055051
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360406501
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360731558
+      }
+    ],
+    "2.2 Implement `scripts/verifyGraphAsset.ts` to validate the generated manifest and record streams against the complete audited contract before build.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055098
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360738100
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360999402
+      }
+    ],
+    "3.1 Create `src/data/graphTypes.ts`, `src/data/graphAssetTypes.ts`, and `src/data/graphContract.ts` with the audited Intersection, FloodGauge, ROAD, FLOODS, manifest, inventory, and mismatch types.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055158
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360406715
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360732351
+      }
+    ],
+    "3.2 Create `src/data/graphSnapshot.ts`, `src/data/graphIndexes.ts`, and `src/data/spatialGrid.ts` to build immutable typed snapshots, adjacency indexes, incident-road indexes, gauge links, and deterministic spatial buckets.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055231
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360738542
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360999574
+      }
+    ],
+    "4.1 Create `src/data/graphAssetSource.ts` to fetch and parse the same-origin manifest and record asset with abort support and provenance checks.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055288
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361006650
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361378671
+      }
+    ],
+    "4.2 Create `src/data/wireEnvelope.ts`, `src/data/relateDbAdapter.ts`, and `src/data/graphQueryError.ts` to initialize the Vite WASM URL, hydrate a fresh `RelateDb`, execute parameterized JSON-wire queries, parse envelopes, and dispose safely.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055340
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361006715
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361379519
+      }
+    ],
+    "4.3 Create `src/data/contractValidator.ts` to run bounded validation queries and compare labels, relationship types, property names/types, relationship-property rules, known statuses, coordinate bounds, endpoint validity, and audited counts.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055387
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361384101
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361767986
+      }
+    ],
+    "4.4 Create `src/data/graphLoader.ts` implementing `GraphDataLoader.loadAndValidate()` and `src/data/validatedGraphSession.ts` for the monotonic booting, hydrating, validating, ready, and error lifecycle.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055436
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361773896
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362162432
+      }
+    ],
+    "5.1 Create `src/scenario/scenarioTypes.ts`, `src/scenario/presetCatalog.ts`, and `src/scenario/classifyScenario.ts`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055533
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361006781
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361380189
+      }
+    ],
+    "5.2 Create `src/scenario/scenarioController.ts` with range validation, preset selection, Custom-state transitions, Clear Conditions reset behavior, and last-valid-state preservation.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055597
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361774935
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362162284
+      }
+    ],
+    "6.1 Create `src/analysis/priorityQueue.ts` and `src/analysis/shortestPath.ts` with deterministic directed Dijkstra search.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055643
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361384904
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361766929
+      }
+    ],
+    "6.2 Create `src/analysis/routeMetrics.ts` and `src/analysis/routingEngine.ts` to reconstruct complete paths, calculate distance/count/status metrics, identify frontier ordinals, validate endpoints, attach scenario revisions, and return explicit no-route results.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055693
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361775744
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362162595
+      }
+    ],
+    "7.1 Create `src/analysis/connectedComponents.ts` and `src/analysis/isolationDiagnosis.ts`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055752
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361385693
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361768777
+      }
+    ],
+    "7.2 Create `src/analysis/fragmentationKpis.ts` with Live_KPI derivation and prior/current/direction view models.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055807
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361386804
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361769601
+      }
+    ],
+    "7.3 Create `src/analysis/gaugeRanking.ts` to compute all 477 gauge rows from one-hop incident ROAD impact.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055861
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361387356
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361770245
+      }
+    ],
+    "8.1 Create `src/analysis/analysisCoordinator.ts` with scenario revision/request-token handling, synchronous analysis execution behind an async-compatible interface, stale-result rejection, and optional worker seam.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055940
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362169999
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362559484
+      }
+    ],
+    "8.2 Create `src/app/appState.ts`, `src/app/appReducer.ts`, `src/app/selectors.ts`, and `src/app/announcements.ts`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360055988
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362170091
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362560142
+      }
+    ],
+    "9.1 Create `src/map/viewportIndex.ts`, `src/map/mapLayers.ts`, and `src/map/mapSelection.ts` for deterministic viewport candidate lookup, coordinate omission tracking, nearest entity selection, route overlays, and non-color status cues.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056040
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362564584
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362879649
+      }
+    ],
+    "9.2 Create `src/map/leafletController.ts` and `src/map/MapView.tsx` to mount one Leaflet instance, fit audited bounds, use Canvas/panes, schedule viewport updates on move/zoom, and apply scenario/restyle updates imperatively.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056080
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362886542
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363278716
+      }
+    ],
+    "10.1 Create `src/ui/EmergencyLayout.tsx`, `src/ui/MetricCard.tsx`, `src/ui/AccessibleSelect.tsx`, and `src/ui/StatusRegion.tsx`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056128
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362887295
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363280009
+      }
+    ],
+    "10.2 Create `src/features/graph/GraphStatusPanel.tsx` to display boot progress, graph-ready audited counts, mismatch details, recovery actions, and coordinate omission warnings.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056165
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362888400
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363280978
+      }
+    ],
+    "10.3 Create `src/features/scenario/ScenarioControls.tsx` and wire preset selection, severity input, parameter summaries, active Custom state, accepted-range errors, and scenario status announcements.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056207
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362888989
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363281335
+      }
+    ],
+    "10.4 Create `src/features/routes/RouteComparison.tsx` with keyboard-accessible origin/destination selectors, baseline/flood-safe route cards, route metrics, frontier risk labels, explicit no-route states, and diagnosis linkage.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056256
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363285385
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363475032
+      }
+    ],
+    "10.5 Create `src/features/diagnosis/IsolationDiagnosisPanel.tsx`, `src/features/kpis/KpiPanel.tsx`, and `src/features/gauges/GaugeRankingPanel.tsx`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056298
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363286123
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363475979
+      }
+    ],
+    "10.6 Complete `src/app/App.tsx` and `src/main.tsx` wiring for loader startup, reducer dispatch, analysis coordinator, map adapter, scenario controls, route selection, KPI/ranking/diagnosis selectors, and error recovery.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056340
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363486254
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796364353579
+      }
+    ],
+    "11.1 Update `src/features/routes/RouteComparison.tsx`, `src/features/gauges/GaugeRankingPanel.tsx`, `src/map/MapView.tsx`, and `src/ui/AccessibleSelect.tsx` so every pointer-only map action has a keyboard-accessible equivalent.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056376
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363486481
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796364353795
+      }
+    ],
+    "11.2 Update `src/styles/emergency.css` and `src/ui/StatusRegion.tsx` with non-color status cues, contrast-safe state styles, live announcements for scenario/route/error changes, and responsive layouts without horizontal overflow.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056419
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363486710
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796364354016
+      }
+    ],
+    "12.1 Create `src/testFixtures/graphGenerators.ts` and `src/testFixtures/scenarioGenerators.ts` using `fast-check`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056455
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360407210
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360733062
+      }
+    ],
+    "12.2 Add `tests/property/propertyTestHelpers.ts` with structural equality, numeric tolerance, reference shortest-path, reference reachability/components, ranking-order, and fixture validation helpers.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056498
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360739064
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360999927
+      }
+    ],
+    "12.3 Reconcile the property test suite so `tests/property/` contains one independently runnable test for each design property 1 through 13, with no property delegated only to a browser test.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056545
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796364362228
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365587337
+      }
+    ],
+    "13.1 Create `tests/browser/browserLoadSmoke.spec.ts` to open the production preview, collect page/console errors, wait for graph-ready, and assert map, bounds, legend, endpoint controls, KPI labels, gauge ranking, and audited diagnostic counts.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056586
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365603840
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365867219
+      }
+    ],
+    "13.2 Extend `tests/browser/browserLoadSmoke.spec.ts` with preset selection, severity changes, valid keyboard endpoint selection, route or isolation diagnosis assertions, KPI-change assertions, and the two-second interaction budget.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056628
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365875259
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796366536520
+      }
+    ],
+    "13.3 Add browser coverage for map viewport changes, visible layer updates, gauge selection, route overlays, error recovery, and contract mismatch control disabling using controlled test assets or seams where production data cannot trigger the state.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056668
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796366541316
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796367577774
+      }
+    ],
+    "14.1 Create `src/performance/performanceMarks.ts` and connect it to `src/map/leafletController.ts` and `src/analysis/analysisCoordinator.ts`.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056711
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365603918
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365868084
+      }
+    ],
+    "14.2 Create `tests/browser/performance.spec.ts` to run repeated warm pan/zoom/severity changes on the Reference_Device profile and assert p95 viewport render latency at or below 100 ms and KPI updates within 500 ms.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056754
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796367583608
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369064675
+      }
+    ],
+    "15.1 Implement `scripts/verifyProduction.ts` to run graph verification, typecheck, build, and browser smoke checks in a known order and report command, exit status, check name, and safe diagnostics.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056799
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369241074
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369716585
+      }
+    ],
+    "15.2 Update `vite.config.ts`, `package.json`, and `README.md` only as needed to verify the production asset manifest, `.wasm` URL output, same-origin graph records, and preview command.": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056847
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369068501
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369236986
+      }
+    ],
+    "16. Checkpoint - Run the complete automated verification suite": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360056886
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369720395
+      },
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796370324595
+      }
+    ],
+    "1. Establish the Vite, TypeScript, test, and browser-preview foundation": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360401793
+      }
+    ],
+    "2. Prepare and verify the audited graph browser asset": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360999488
+      }
+    ],
+    "3. Define typed graph data, contract constants, and index construction": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796360999625
+      }
+    ],
+    "7. Implement connectivity, isolation diagnosis, KPIs, and gauge ranking": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796361770306
+      }
+    ],
+    "5. Implement deterministic scenario inputs, presets, and overlays": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362162349
+      }
+    ],
+    "4. Implement RelateDB/WASM loading, hydration, and contract validation": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362162487
+      }
+    ],
+    "6. Implement route search and route metrics": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362162654
+      }
+    ],
+    "8. Wire analysis coordination and application state transitions": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796362560230
+      }
+    ],
+    "9. Implement the Leaflet map adapter and map selection model": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796363278785
+      }
+    ],
+    "10. Build the emergency-operations UI shell and feature panels": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796364353668
+      }
+    ],
+    "11. Complete keyboard accessibility and non-map interaction equivalents": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796364354083
+      }
+    ],
+    "12. Add bounded fixture generators and complete pure-analysis property coverage": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796365587415
+      }
+    ],
+    "13. Add production-preview browser smoke and end-to-end verification": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796367577860
+      }
+    ],
+    "14. Instrument map and analysis performance against release budgets": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369064775
+      }
+    ],
+    "15. Add release verification orchestration and production asset checks": [
+      {
+        "executionId": "07ae2555-adf7-4f98-9e41-7bad6370eee5",
+        "chatSessionId": "sess_4b451d88-8d12-4a3e-8a9f-bfd962e00770",
+        "timestamp": 1796369716696
+      }
+    ]
+  }
+}
