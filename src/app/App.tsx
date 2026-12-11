@@ -62,7 +62,7 @@ import { CommandCenter, type ScenarioPill } from "../features/floodline/CommandC
 import { FloodLineChat, FloodLineEssentials, type ChatTurn } from "../features/floodline/FloodLinePanel";
 import { buildCommandCenterView, type CommandCenterView, type EssentialsView } from "../features/floodline/commandCenterModel";
 import { highlightForIntent, NO_HIGHLIGHT, type CommandHighlight } from "../features/floodline/commandHighlight";
-import { IDLE_CYPHER, runIncidentRoadsQuery, type CypherRequest, type LiveCypherState } from "../features/floodline/liveCypher";
+import { IDLE_CYPHER, beginIncidentRoadsRun, runIncidentRoadsQuery, type CypherRequest, type LiveCypherState } from "../features/floodline/liveCypher";
 import { isFreeFormCandidate, parseFloodLineCommand } from "../features/floodline/intentParser";
 import { buildApplyIntentPayload } from "../features/floodline/groundedResponse";
 import { NonMapDetailSurface } from "../features/floodline/NonMapDetailSurface";
@@ -512,7 +512,7 @@ function AppSession({ onRetry }: AppSessionProps) {
     const session = sessionRef.current;
     if (!enabled || session === null || session.disposed) return undefined;
     let cancelled = false;
-    setLiveCypher((previous) => ({ ...previous, status: "running" }));
+    setLiveCypher(beginIncidentRoadsRun(disabledIds, cypherRequest));
     void runIncidentRoadsQuery(
       (query, params) => session.runReadOnlyQuery(query, params),
       disabledIds,

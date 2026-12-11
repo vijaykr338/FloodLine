@@ -13,7 +13,7 @@ import { useEffect, useRef } from "react";
 import type { FormEvent } from "react";
 import type { CriticalJunction } from "./chokepoints";
 import type { EssentialsView } from "./commandCenterModel";
-import type { LiveCypherState } from "./liveCypher";
+import { formatCypherParams, formatCypherRows, type LiveCypherState } from "./liveCypher";
 import "../../styles/commandCenter.css";
 
 // ---------------------------------------------------------------------------
@@ -42,11 +42,72 @@ function junctionDetail(junction: CriticalJunction): string {
   return `Severs ${junction.severedNodes} intersections`;
 }
 
-function cypherStatus(cypher: LiveCypherState): string {
+const CYPHER_STATUS_TEXT: Record<LiveCypherState["status"], string> = {
+  idle: "Waiting",
+  running: "Running",
+  done: "Success",
+  error: "Error",
+};
+
+function cypherTime(cypher: LiveCypherState): string {
   if (cypher.status === "running") return "running\u2026";
-  if (cypher.status === "error") return "failed";
-  if (cypher.ms === null) return "not run yet";
-  return `${cypher.ms.toFixed(1)} ms`;
+  return cypher.ms === null ? "--" : `${cypher.ms.toFixed(1)} ms`;
+}
+
+function cypherResultText(cypher: LiveCypherState): string {
+  if (cypher.status === "running") return "Waiting for RelateDB\u2026";
+  if (cypher.status === "error") return `Error: ${cypher.error ?? "The query failed."}`;
+  if (cypher.rows === null) return "Runs when the closures change.";
+  return formatCypherRows(cypher.rows);
+}
+
+/**
+ * The live query box. The top half is what RelateDB (WASM) was sent and returned; the bottom half is
+ * the app's own TypeScript analysis of the loaded graph. They are separate sections on purpose.
+ */
+function LiveCypherPanel({ cypher, essentials }: { readonly cypher: LiveCypherState; readonly essentials: EssentialsView }) {
+  const fmt = (value: number | null): string => (value === null ? "--" : value.toLocaleString("en-US"));
+  return (
+    <section className={`cc-cypher cc-cypher--${cypher.status}`} aria-labelledby="cc-cypher-title" data-testid="live-cypher-panel">
+      <h2 className="cc-cypher__title" id="cc-cypher-title">
+        <span>Live RelateDB Cypher</span>
+        <span className={`cc-status cc-status--${cypher.status}`} role="status" data-testid="live-cypher-status" data-status={cypher.status}>
+          <span className="cc-status__dot" aria-hidden="true" />
+          {CYPHER_STATUS_TEXT[cypher.status]}
+        </span>
+      </h2>
+
+      <div className="cc-source cc-source--db">
+        <span className="cc-source__tag">RelateDB</span>
+        <span className="cc-source__note">Cypher run in the browser (WASM)</span>
+      </div>
+      <p className="cc-code-meta" data-testid="live-cypher-run">
+        Run {cypher.runs} · {cypher.trigger} · <span data-testid="live-cypher-time">{cypherTime(cypher)}</span>
+      </p>
+      <p className="cc-cypher__label">Query</p>
+      <pre className="cc-code cc-code--query" data-testid="live-cypher">{cypher.query}</pre>
+      <p className="cc-cypher__label">Parameters</p>
+      <pre className="cc-code cc-code--params" data-testid="live-cypher-params">{formatCypherParams(cypher.params)}</pre>
+      <p className="cc-cypher__label">Result returned by RelateDB</p>
+      <pre
+        className={`cc-code cc-code--result${cypher.status === "error" ? " cc-code--error" : ""}`}
+        data-testid="live-cypher-result"
+      >
+        {cypherResultText(cypher)}
+      </pre>
+
+      <div className="cc-source cc-source--ts">
+        <span className="cc-source__tag">TypeScript</span>
+        <span className="cc-source__note">App analysis of the loaded graph, not a database query</span>
+      </div>
+      <dl className="cc-analysis" data-testid="live-cypher-analysis">
+        <div><dt>Closed intersections</dt><dd>{essentials.disabledCount.toLocaleString("en-US")}</dd></div>
+        <div><dt>Stranded roads</dt><dd>{fmt(essentials.strandedRoadCount)}</dd></div>
+        <div><dt>Disconnected islands</dt><dd>{fmt(essentials.islandCount)}</dd></div>
+        <div><dt>Safe route</dt><dd>{essentials.safeRouteLabel}</dd></div>
+      </dl>
+    </section>
+  );
 }
 
 export function FloodLineEssentials({ essentials, cypher, selectedJunctionId, onSelectJunction }: FloodLineEssentialsProps) {
@@ -67,6 +128,8 @@ export function FloodLineEssentials({ essentials, cypher, selectedJunctionId, on
         </div>
       </div>
       <p className="cc-caption" data-testid="safe-route-detail">{essentials.safeRouteDetail}</p>
+
+      <LiveCypherPanel cypher={cypher} essentials={essentials} />
 
       <section className="cc-block" aria-labelledby="cc-junctions-title">
         <h2 className="cc-block__title" id="cc-junctions-title">Top 3 critical junctions</h2>
@@ -98,25 +161,6 @@ export function FloodLineEssentials({ essentials, cypher, selectedJunctionId, on
         )}
       </section>
 
-      <section className="cc-block" aria-labelledby="cc-cypher-title">
-        <h2 className="cc-block__title" id="cc-cypher-title">
-          Live RelateDB Cypher <span className="cc-block__meta">{cypherStatus(cypher)}</span>
-        </h2>
-        <pre className="cc-code" data-testid="live-cypher">{cypher.query}</pre>
-        <p className="cc-code-meta" data-testid="live-cypher-run">
-          Run {cypher.runs} · {cypher.trigger}
-        </p>
-        <p className="cc-code-meta" data-testid="live-cypher-params">
-          $disabled = {JSON.stringify(cypher.params["disabled"] ?? [])}
-        </p>
-        <p className="cc-code-meta" data-testid="live-cypher-result">
-          {cypher.status === "error" && cypher.error !== null
-            ? `Error: ${cypher.error}`
-            : cypher.roadsIncidentToDisabled !== null
-              ? `roadsIncidentToDisabled = ${cypher.roadsIncidentToDisabled}`
-              : "Runs when the closures change."}
-        </p>
-      </section>
       <p className="cc-caption cc-caption--muted" hidden={selectedJunctionId === null}>
         Selected junction #{selectedJunctionId}
       </p>
